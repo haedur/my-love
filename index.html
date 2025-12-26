@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        :root {
+            --creamy-bg: #FFFDF5; /* لون كريمي صريح وناعم */
+            --rose-gold: #B76E79; /* لون وردي ذهبي للكتابة */
+            --border-soft: #E8D8C3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--creamy-bg);
+            font-family: 'Times New Roman', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: var(--rose-gold);
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 2s ease;
+        }
+
+        .active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .arabic-text {
+            font-family: 'Amiri', serif; /* خط عربي أنيق */
+            font-size: 1.8rem;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .btn {
+            background: none;
+            border: 1px solid var(--rose-gold);
+            color: var(--rose-gold);
+            padding: 10px 25px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 30px;
+            text-transform: uppercase;
+            transition: 0.4s;
+        }
+
+        .btn:hover {
+            background: var(--rose-gold);
+            color: white;
+        }
+
+        /* إطار الفيديو الوردي الفاخر */
+        .video-frame {
+            position: relative;
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--border-soft);
+            box-shadow: 0 15px 35px rgba(183, 110, 121, 0.1);
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        /* ورود بديلة للإيموجيز */
+        .floral-divider {
+            width: 80px;
+            margin: 20px auto;
+            opacity: 0.7;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .flower-symbol {
+            font-size: 1.5rem;
+            display: block;
+            margin: 15px 0;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <h1>Merry Christmas</h1>
+            <div class="flower-symbol">❀</div>
+            <button class="btn" onclick="nextScreen(2)">Press Here</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <span class="arabic-text">كل الناس</span>
+            <h1>Merry Christmas</h1>
+            <span class="arabic-text">إلا انتِ</span>
+            <h1>Marry Me</h1>
+            <div class="flower-symbol">❦</div>
+            <button class="btn" onclick="nextScreen(3)">This is for you</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h1>Just for you</h1>
+            <div class="video-frame">
+                <iframe 
+                    id="yt-video"
+                    width="260" 
+                    height="160" 
+                    src="https://www.youtube.com/embed/Zmxa8ZsSx5s?start=20&autoplay=1&rel=0" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <div class="flower-symbol" style="margin-top: 20px;">❃</div>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNumber).classList.add('active');
+            
+            // محاولة لضمان تشغيل الفيديو عند الوصول للواجهة الثالثة
+            if(screenNumber === 3) {
+                var iframe = document.getElementById('yt-video');
+                iframe.src += "&autoplay=1";
+            }
+        }
+    </script>
+</body>
+</html>
